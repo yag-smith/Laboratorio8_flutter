@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import '../routes/app_routes.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -16,54 +16,77 @@ class _LoginScreenState extends State<LoginScreen> {
     if (_userCtrl.text.isNotEmpty && _passCtrl.text.isNotEmpty) {
       Navigator.pushReplacementNamed(context, AppRoutes.menu);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Ingrese usuario y contraseña')),
-      );
+      _mostrarAlerta('Ingrese usuario y contraseña');
     }
+  }
+
+  void _mostrarAlerta(String mensaje) {
+    showCupertinoDialog(
+      context: context,
+      builder: (context) => CupertinoAlertDialog(
+        content: Text(mensaje),
+        actions: [
+          CupertinoDialogAction(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.lock, size: 80, color: Colors.indigo),
-                const SizedBox(height: 16),
-                const Text(
-                  'Iniciar Sesión',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 32),
-                TextField(
-                  controller: _userCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Usuario',
-                    prefixIcon: Icon(Icons.person),
+    return CupertinoPageScaffold(
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    CupertinoIcons.lock_fill,
+                    size: 80,
+                    color: CupertinoColors.systemIndigo,
                   ),
-                ),
-                const SizedBox(height: 16),
-                TextField(
-                  controller: _passCtrl,
-                  obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: 'Contraseña',
-                    prefixIcon: Icon(Icons.password),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Iniciar Sesión',
+                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                   ),
-                ),
-                const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: _login,
-                    child: const Text('Ingresar'),
+                  const SizedBox(height: 32),
+                  CupertinoTextField(
+                    controller: _userCtrl,
+                    placeholder: 'Usuario',
+                    prefix: const Padding(
+                      padding: EdgeInsets.only(left: 8),
+                      child: Icon(CupertinoIcons.person),
+                    ),
+                    padding: const EdgeInsets.all(12),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 16),
+                  CupertinoTextField(
+                    controller: _passCtrl,
+                    obscureText: true,
+                    placeholder: 'Contraseña',
+                    prefix: const Padding(
+                      padding: EdgeInsets.only(left: 8),
+                      child: Icon(CupertinoIcons.lock),
+                    ),
+                    padding: const EdgeInsets.all(12),
+                  ),
+                  const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    child: CupertinoButton.filled(
+                      onPressed: _login,
+                      child: const Text('Ingresar'),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

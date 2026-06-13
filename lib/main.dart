@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'theme/app_theme.dart';
 import 'routes/app_routes.dart';
 
@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return CupertinoApp(
       title: 'Lab Navegación Flutter',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.tema,

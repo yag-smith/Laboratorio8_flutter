@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import '../models/persona.dart';
 import '../data/personas_data.dart';
 
@@ -22,9 +22,7 @@ class _RegistrarScreenState extends State<RegistrarScreen> {
         _correoCtrl.text.isEmpty ||
         _telefonoCtrl.text.isEmpty ||
         _ciudadCtrl.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Complete todos los campos')),
-      );
+      _mostrarAlerta('Complete todos los campos');
       return;
     }
 
@@ -36,9 +34,7 @@ class _RegistrarScreenState extends State<RegistrarScreen> {
       ciudad: _ciudadCtrl.text,
     ));
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('✅ Persona registrada correctamente')),
-    );
+    _mostrarAlerta('✅ Persona registrada correctamente');
 
     _nombreCtrl.clear();
     _apellidoCtrl.clear();
@@ -47,66 +43,99 @@ class _RegistrarScreenState extends State<RegistrarScreen> {
     _ciudadCtrl.clear();
   }
 
+  void _mostrarAlerta(String mensaje) {
+    showCupertinoDialog(
+      context: context,
+      builder: (context) => CupertinoAlertDialog(
+        content: Text(mensaje),
+        actions: [
+          CupertinoDialogAction(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _campo({
+    required TextEditingController controller,
+    required String placeholder,
+    required IconData icono,
+    TextInputType? keyboardType,
+  }) {
+    return CupertinoTextField(
+      controller: controller,
+      placeholder: placeholder,
+      keyboardType: keyboardType,
+      prefix: Padding(
+        padding: const EdgeInsets.only(left: 8),
+        child: Icon(icono),
+      ),
+      padding: const EdgeInsets.all(12),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Registrar Persona')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              TextField(
-                controller: _nombreCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Nombre',
-                  prefixIcon: Icon(Icons.person),
+    return CupertinoPageScaffold(
+      navigationBar: const CupertinoNavigationBar(
+        middle: Text('Registrar Persona'),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                _campo(
+                  controller: _nombreCtrl,
+                  placeholder: 'Nombre',
+                  icono: CupertinoIcons.person,
                 ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _apellidoCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Apellido',
-                  prefixIcon: Icon(Icons.badge),
+                const SizedBox(height: 12),
+                _campo(
+                  controller: _apellidoCtrl,
+                  placeholder: 'Apellido',
+                  icono: CupertinoIcons.tag,
                 ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _correoCtrl,
-                keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
-                  labelText: 'Correo',
-                  prefixIcon: Icon(Icons.email),
+                const SizedBox(height: 12),
+                _campo(
+                  controller: _correoCtrl,
+                  placeholder: 'Correo',
+                  icono: CupertinoIcons.mail,
+                  keyboardType: TextInputType.emailAddress,
                 ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _telefonoCtrl,
-                keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
-                  labelText: 'Teléfono',
-                  prefixIcon: Icon(Icons.phone),
+                const SizedBox(height: 12),
+                _campo(
+                  controller: _telefonoCtrl,
+                  placeholder: 'Teléfono',
+                  icono: CupertinoIcons.phone,
+                  keyboardType: TextInputType.phone,
                 ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: _ciudadCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Ciudad',
-                  prefixIcon: Icon(Icons.location_city),
+                const SizedBox(height: 12),
+                _campo(
+                  controller: _ciudadCtrl,
+                  placeholder: 'Ciudad',
+                  icono: CupertinoIcons.building_2_fill,
                 ),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: _registrar,
-                  icon: const Icon(Icons.save),
-                  label: const Text('Guardar'),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  child: CupertinoButton.filled(
+                    onPressed: _registrar,
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(CupertinoIcons.floppy_disk),
+                        SizedBox(width: 8),
+                        Text('Guardar'),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

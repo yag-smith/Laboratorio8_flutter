@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -11,47 +11,53 @@ class ProfileScreen extends StatelessWidget {
       'Fecha de Nacimiento': '04/03/2006',
     };
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Mi Perfil')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            const SizedBox(height: 16),
-            const CircleAvatar(
-              radius: 60,
-              backgroundColor: Colors.indigo,
-              child: Icon(Icons.person, size: 80, color: Colors.white),
-            ),
-            const SizedBox(height: 24),
-            Card(
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: Column(
-                  children: miPerfil.entries.map((entry) {
-                    return ListTile(
-                      leading: const Icon(Icons.info, color: Colors.indigo),
-                      title: Text(
-                        entry.key,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.indigo,
-                        ),
-                      ),
-                      subtitle: Text(
-                        entry.value,
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                    );
-                  }).toList(),
+    return CupertinoPageScaffold(
+      navigationBar: const CupertinoNavigationBar(
+        middle: Text('Mi Perfil'),
+      ),
+      child: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              const SizedBox(height: 16),
+              Container(
+                width: 120,
+                height: 120,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: CupertinoColors.systemIndigo,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  CupertinoIcons.person_fill,
+                  size: 80,
+                  color: CupertinoColors.white,
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 24),
+              CupertinoListSection.insetGrouped(
+                children: miPerfil.entries.map((entry) {
+                  return CupertinoListTile(
+                    leading: const Icon(
+                      CupertinoIcons.info_circle_fill,
+                      color: CupertinoColors.systemIndigo,
+                    ),
+                    title: Text(
+                      entry.key,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: CupertinoColors.systemIndigo,
+                      ),
+                    ),
+                    subtitle: Text(
+                      entry.value,
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
         ),
       ),
     );

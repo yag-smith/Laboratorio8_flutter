@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import '../routes/app_routes.dart';
 
 class MenuScreen extends StatelessWidget {
@@ -10,62 +10,59 @@ class MenuScreen extends StatelessWidget {
       {
         'titulo': 'Registrar',
         'subtitulo': 'Registrar una nueva persona',
-        'icono': Icons.person_add,
+        'icono': CupertinoIcons.person_add,
         'ruta': AppRoutes.registrar,
       },
       {
         'titulo': 'Listar Personas',
         'subtitulo': 'Ver todas las personas registradas',
-        'icono': Icons.people,
+        'icono': CupertinoIcons.person_2_fill,
         'ruta': AppRoutes.listar,
       },
       {
         'titulo': 'Profile',
         'subtitulo': 'Ver mi perfil',
-        'icono': Icons.account_circle,
+        'icono': CupertinoIcons.person_crop_circle,
         'ruta': AppRoutes.profile,
       },
       {
         'titulo': 'Logout',
         'subtitulo': 'Cerrar sesión',
-        'icono': Icons.logout,
+        'icono': CupertinoIcons.square_arrow_right,
         'ruta': AppRoutes.logout,
       },
     ];
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Menú Principal'),
+    return CupertinoPageScaffold(
+      navigationBar: const CupertinoNavigationBar(
+        middle: Text('Menú Principal'),
         automaticallyImplyLeading: false,
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(12),
-        itemCount: opciones.length,
-        itemBuilder: (context, index) {
-          final opcion = opciones[index];
-          return Card(
-            elevation: 3,
-            margin: const EdgeInsets.symmetric(vertical: 6),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: Colors.indigo,
-                child: Icon(opcion['icono'], color: Colors.white),
+      child: SafeArea(
+        child: CupertinoListSection.insetGrouped(
+          children: opciones.map((opcion) {
+            return CupertinoListTile(
+              leading: Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(
+                  color: CupertinoColors.systemIndigo,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(opcion['icono'], color: CupertinoColors.white),
               ),
               title: Text(
                 opcion['titulo'],
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Text(opcion['subtitulo']),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+              trailing: const Icon(CupertinoIcons.chevron_forward, size: 16),
               onTap: () {
                 Navigator.pushNamed(context, opcion['ruta']);
               },
-            ),
-          );
-        },
+            );
+          }).toList(),
+        ),
       ),
     );
   }
